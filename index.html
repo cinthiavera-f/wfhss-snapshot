@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WFHSS Sustainability Snapshot 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --burgundy: #7D1D1D;
+    --burgundy-light: #9B2A2A;
+    --burgundy-dark: #5A1212;
+    --teal: #2A8A8A;
+    --teal-light: #3AADAD;
+    --teal-dark: #1A6666;
+    --teal-pale: #E8F7F7;
+    --charcoal: #2C2C2C;
+    --gray: #6B6B6B;
+    --gray-light: #F0F0F0;
+    --white: #FFFFFF;
+    --cream: #FAFAF8;
+    --gold: #C9A84C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; min-height: 100vh; }
+  .screen.active { display: flex; flex-direction: column; }
+
+  /* ── WELCOME SCREEN ── */
+  #screen-welcome {
+    background: linear-gradient(160deg, var(--burgundy-dark) 0%, var(--burgundy) 50%, #A0302F 100%);
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #screen-welcome::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(42,138,138,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  #screen-welcome::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -15%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .welcome-content {
+    text-align: center;
+    max-width: 520px;
+    z-index: 1;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .logo-area {
+    margin-bottom: 2rem;
+  }
+
+  .logo-circle {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    border: 2px solid rgba(255,255,255,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: white;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .congress-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.85);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.4rem 1.2rem;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+
+  .welcome-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+
+  .welcome-title span {
+    color: var(--teal-light);
+  }
+
+  .welcome-subtitle {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 0.5rem;
+    font-style: italic;
+    letter-spacing: 0.5px;
+  }
+
+  .welcome-desc {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .welcome-desc strong { color: rgba(255,255,255,0.9); }
+
+  .time-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(42,138,138,0.2);
+    border: 1px solid rgba(58,173,173,0.3);
+    color: var(--teal-light);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.35rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 2rem;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-primary {
+    background: white;
+    color: var(--burgundy);
+    border: none;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    letter-spacing: 0.3px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    background: var(--cream);
+  }
+
+  .participants-live {
+    margin-top: 2rem;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.82rem;
+  }
+
+  .participants-live strong {
+    color: var(--gold);
+    font-size: 1.1rem;
+  }
+
+  /* ── FORM SCREENS ── */
+  .form-screen {
+    background: var(--cream);
+    flex-direction: column;
+  }
+
+  .form-header {
+    background: var(--burgundy);
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .form-header-title {
+    font-family: 'Playfair Display', serif;
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .form-header-sub {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.75rem;
+    margin-top: 0.1rem;
+  }
+
+  .progress-bar-wrap {
+    height: 3px;
+    background: rgba(255,255,255,0.15);
+    position: relative;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--teal-light);
+    transition: width 0.5s ease;
+  }
+
+  .form-body {
+    flex: 1;
+    padding: 2rem 1.5rem;
+    max-width: 580px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .block-label {
+    display: inline-block;
+    background: var(--teal);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+  }
+
+  .block-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--burgundy);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .block-desc {
+    font-size: 0.88rem;
+    color: var(--gray);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+
+  .field-group { margin-bottom: 1.5rem; }
+
+  .field-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .field-select, .field-textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 2px solid #E0E0E0;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--charcoal);
+    background: white;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  .field-select:focus, .field-textarea:focus {
+    border-color: var(--teal);
+  }
+
+  .select-wrap {
+    position: relative;
+  }
+
+  .select-wrap::after {
+    content: '▾';
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray);
+    pointer-events: none;
+    font-size: 1rem;
+  }
+
+  /* Scale buttons */
+  .scale-group {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .scale-btn {
+    flex: 1;
+    min-width: 50px;
+    padding: 0.7rem 0.5rem;
+    border: 2px solid #E0E0E0;
+    border-radius: 10px;
+    background: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--gray);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .scale-btn:hover { border-color: var(--teal); color: var(--teal); }
+  .scale-btn.selected {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: white;
+    font-weight: 600;
+  }
+
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--gray);
+    margin-top: 0.4rem;
+    padding: 0 0.2rem;
+  }
+
+  /* Yes/No */
+  .yesno-group { display: flex; gap: 0.75rem; }
+
+  .yesno-btn {
+    flex: 1;
+    padding: 0.9rem;
+    border: 2px solid #E0E0E0;
+    border-radius: 10px;
+    background: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    color: var(--charcoal);
+  }
+
+  .yesno-btn:hover { border-color: var(--teal); }
+  .yesno-btn.selected {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: white;
+    font-weight: 600;
+  }
+
+  /* Topic cards */
+  .topics-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .topic-card {
+    padding: 1rem 1.2rem;
+    border: 2px solid #E0E0E0;
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .topic-card:hover { border-color: var(--teal); }
+
+  .topic-card.selected {
+    background: var(--teal-pale);
+    border-color: var(--teal);
+  }
+
+  .topic-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 2px solid #D0D0D0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    font-size: 0.75rem;
+  }
+
+  .topic-card.selected .topic-check {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: white;
+  }
+
+  .topic-text {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--charcoal);
+  }
+
+  .topic-card.selected .topic-text { color: var(--teal-dark); font-weight: 600; }
+
+  .topic-limit-note {
+    font-size: 0.78rem;
+    color: var(--gray);
+    margin-bottom: 0.8rem;
+    font-style: italic;
+  }
+
+  .field-textarea {
+    resize: vertical;
+    min-height: 90px;
+  }
+
+  /* Navigation */
+  .form-nav {
+    padding: 1.5rem;
+    display: flex;
+    gap: 0.75rem;
+    max-width: 580px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .btn-back {
+    padding: 0.9rem 1.5rem;
+    border: 2px solid #D0D0D0;
+    border-radius: 50px;
+    background: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--gray);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-back:hover { border-color: var(--charcoal); color: var(--charcoal); }
+
+  .btn-next {
+    flex: 1;
+    padding: 0.9rem 1.5rem;
+    border: none;
+    border-radius: 50px;
+    background: var(--burgundy);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-next:hover { background: var(--burgundy-light); transform: translateY(-1px); }
+  .btn-next:disabled { background: #C0C0C0; cursor: not-allowed; transform: none; }
+
+  /* ── MAP SCREEN ── */
+  #screen-map {
+    background: #0D1B2A;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #screen-map::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(42,138,138,0.08) 0%, transparent 70%);
+  }
+
+  .map-header {
+    text-align: center;
+    z-index: 1;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .map-header h2 {
+    font-family: 'Playfair Display', serif;
+    color: white;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .map-header p {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.9rem;
+  }
+
+  .map-container {
+    width: 100%;
+    max-width: 700px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 1.5rem;
+    z-index: 1;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  #world-map {
+    width: 100%;
+    height: auto;
+  }
+
+  .country-dot {
+    cursor: default;
+    transition: r 0.3s ease;
+  }
+
+  .map-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 1.5rem;
+    z-index: 1;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+
+  .map-stat {
+    text-align: center;
+  }
+
+  .map-stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--teal-light);
+    line-height: 1;
+  }
+
+  .map-stat-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 0.3rem;
+  }
+
+  /* ── CERTIFICATE SCREEN ── */
+  #screen-certificate {
+    background: linear-gradient(160deg, #0D1B2A 0%, #1A2D3A 100%);
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+    overflow: hidden;
+    position: relative;
+  }
+
+  #screen-certificate::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    left: -20%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(42,138,138,0.12) 0%, transparent 65%);
+    border-radius: 50%;
+  }
+
+  .certificate-card {
+    background: white;
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+    z-index: 1;
+    animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .certificate-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--burgundy), var(--teal));
+  }
+
+  .cert-decoration {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(42,138,138,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .cert-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.2rem;
+    font-size: 1.8rem;
+  }
+
+  .cert-badge {
+    display: inline-block;
+    background: var(--teal-pale);
+    color: var(--teal-dark);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.3rem 0.9rem;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(42,138,138,0.2);
+  }
+
+  .cert-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .cert-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--burgundy);
+    margin-bottom: 0.5rem;
+  }
+
+  .cert-text {
+    font-size: 0.9rem;
+    color: var(--gray);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    max-width: 360px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cert-stat-box {
+    background: linear-gradient(135deg, var(--burgundy), var(--burgundy-light));
+    border-radius: 14px;
+    padding: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .cert-stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: white;
+    line-height: 1;
+  }
+
+  .cert-stat-label {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.7);
+    margin-top: 0.3rem;
+  }
+
+  .cert-divider {
+    height: 1px;
+    background: var(--gray-light);
+    margin: 1.2rem 0;
+  }
+
+  .cert-footer {
+    font-size: 0.78rem;
+    color: #AAAAAA;
+    letter-spacing: 0.5px;
+  }
+
+  .cert-footer strong { color: var(--burgundy); }
+
+  .btn-download {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-download:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(42,138,138,0.4); }
+
+  .btn-view-map {
+    width: 100%;
+    padding: 0.9rem;
+    background: transparent;
+    color: var(--teal);
+    border: 2px solid var(--teal);
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-view-map:hover { background: var(--teal-pale); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.8); opacity: 0.5; }
+  }
+
+  .pulse { animation: pulse-dot 1.5s ease infinite; }
+
+  /* Validation error */
+  .error-msg {
+    color: var(--burgundy);
+    font-size: 0.78rem;
+    margin-top: 0.4rem;
+    display: none;
+  }
+  .error-msg.show { display: block; }
+
+  /* Step indicator */
+  .step-dots {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+  }
+  .step-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    transition: all 0.3s;
+  }
+  .step-dot.active {
+    background: white;
+    width: 18px;
+    border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     SCREEN 1: WELCOME
+══════════════════════════════════════════ -->
+<div id="screen-welcome" class="screen active">
+  <div class="welcome-content">
+    <div class="logo-area">
+      <div class="logo-circle">WFHSS</div>
+      <div class="congress-badge">27th World Congress · 2026</div>
+    </div>
+
+    <h1 class="welcome-title">
+      Sustainability<br><span>Snapshot</span> 2026
+    </h1>
+    <p class="welcome-subtitle">Green CSSD World Map</p>
+    <p class="welcome-desc">
+      Join <strong>1,300 professionals</strong> from 67 countries in building the first global picture of sustainability in Central Sterile Supply Departments. Your voice matters.
+    </p>
+
+    <div class="time-badge">⏱ 3 minutes · Anonymous · Zero paper</div>
+
+    <button class="btn-primary" onclick="goToScreen('screen-block1')">
+      Add my voice to the map →
+    </button>
+
+    <p class="participants-live">
+      <strong id="live-count">0</strong> professionals have already contributed
+    </p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCREEN 2: BLOCK 1 — WHO ARE YOU?
+══════════════════════════════════════════ -->
+<div id="screen-block1" class="screen form-screen">
+  <div class="form-header">
+    <div>
+      <div class="form-header-title">WFHSS Sustainability Snapshot 2026</div>
+      <div class="form-header-sub">Block 1 of 3 — Your profile</div>
+    </div>
+    <div class="step-dots">
+      <div class="step-dot active"></div>
+      <div class="step-dot"></div>
+      <div class="step-dot"></div>
+    </div>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" style="width: 33%"></div>
+  </div>
+
+  <div class="form-body">
+    <div class="block-label">Block 1</div>
+    <h2 class="block-title">Who are you?</h2>
+    <p class="block-desc">Help us place your voice on the map. All responses are anonymous and aggregated.</p>
+
+    <div class="field-group">
+      <label class="field-label">Your name (for your certificate)</label>
+      <input type="text" id="f-name" class="field-select" placeholder="e.g. Maria González" style="appearance:none;">
+      <div class="error-msg" id="err-name">Please enter your name</div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Country</label>
+      <div class="select-wrap">
+        <select id="f-country" class="field-select">
+          <option value="">Select your country...</option>
+          <option>Afghanistan</option><option>Albania</option><option>Algeria</option><option>Argentina</option><option>Australia</option><option>Austria</option><option>Belgium</option><option>Bolivia</option><option>Brazil</option><option>Canada</option><option>Chile</option><option>China</option><option>Colombia</option><option>Costa Rica</option><option>Croatia</option><option>Czech Republic</option><option>Denmark</option><option>Ecuador</option><option>Egypt</option><option>El Salvador</option><option>Finland</option><option>France</option><option>Germany</option><option>Greece</option><option>Guatemala</option><option>Honduras</option><option>Hungary</option><option>India</option><option>Indonesia</option><option>Iran</option><option>Ireland</option><option>Israel</option><option>Italy</option><option>Japan</option><option>Jordan</option><option>Kenya</option><option>Lebanon</option><option>Malaysia</option><option>Mexico</option><option>Morocco</option><option>Netherlands</option><option>New Zealand</option><option>Nicaragua</option><option>Nigeria</option><option>Norway</option><option>Pakistan</option><option>Panama</option><option>Paraguay</option><option>Peru</option><option>Philippines</option><option>Poland</option><option>Portugal</option><option>Romania</option><option>Russia</option><option>Saudi Arabia</option><option>Serbia</option><option>Singapore</option><option>South Africa</option><option>South Korea</option><option>Spain</option><option>Sweden</option><option>Switzerland</option><option>Thailand</option><option>Tunisia</option><option>Turkey</option><option>Ukraine</option><option>United Arab Emirates</option><option>United Kingdom</option><option>United States</option><option>Uruguay</option><option>Venezuela</option><option>Vietnam</option>
+        </select>
+      </div>
+      <div class="error-msg" id="err-country">Please select your country</div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Type of institution</label>
+      <div class="yesno-group">
+        <button class="yesno-btn" onclick="selectOption(this, 'institution', 'Public')">🏥 Public</button>
+        <button class="yesno-btn" onclick="selectOption(this, 'institution', 'Private')">🏢 Private</button>
+        <button class="yesno-btn" onclick="selectOption(this, 'institution', 'Mixed')">⚖️ Mixed</button>
+      </div>
+      <div class="error-msg" id="err-institution">Please select your institution type</div>
+    </div>
+
+    <!-- OPTIONAL INSTITUTIONAL PROFILE -->
+    <div style="background:#F8F8F8;border:1px dashed #CCCCCC;border-radius:12px;padding:1.2rem;margin-top:0.5rem;">
+      <div style="font-size:0.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:1rem;">Optional — helps us understand CSSD size</div>
+
+      <div class="field-group" style="margin-bottom:1.2rem;">
+        <label class="field-label" style="color:#555;">Type of hospital</label>
+        <div class="yesno-group">
+          <button class="yesno-btn" onclick="selectOption(this, 'hosp-type', 'Academic')">🎓 Academic</button>
+          <button class="yesno-btn" onclick="selectOption(this, 'hosp-type', 'Non-academic')">🏥 Non-academic</button>
+        </div>
+      </div>
+
+      <div class="field-group" style="margin-bottom:1.2rem;">
+        <label class="field-label" style="color:#555;">Number of hospital beds</label>
+        <div class="scale-group" style="flex-wrap:wrap;">
+          <button class="scale-btn" onclick="selectScale(this, 'beds', '< 100')" style="min-width:70px;font-size:0.78rem;">&lt; 100</button>
+          <button class="scale-btn" onclick="selectScale(this, 'beds', '100-300')" style="min-width:70px;font-size:0.78rem;">100–300</button>
+          <button class="scale-btn" onclick="selectScale(this, 'beds', '301-600')" style="min-width:70px;font-size:0.78rem;">301–600</button>
+          <button class="scale-btn" onclick="selectScale(this, 'beds', '601-1000')" style="min-width:70px;font-size:0.78rem;">601–1000</button>
+          <button class="scale-btn" onclick="selectScale(this, 'beds', '> 1000')" style="min-width:70px;font-size:0.78rem;">&gt; 1000</button>
+        </div>
+      </div>
+
+      <div class="field-group" style="margin-bottom:1.2rem;">
+        <label class="field-label" style="color:#555;">Number of washer-disinfectors (WD)</label>
+        <div class="scale-group">
+          <button class="scale-btn" onclick="selectScale(this, 'wd', '1-2')">1–2</button>
+          <button class="scale-btn" onclick="selectScale(this, 'wd', '3-5')">3–5</button>
+          <button class="scale-btn" onclick="selectScale(this, 'wd', '6-10')">6–10</button>
+          <button class="scale-btn" onclick="selectScale(this, 'wd', '> 10')" style="font-size:0.82rem;">&gt; 10</button>
+        </div>
+      </div>
+
+      <div class="field-group" style="margin-bottom:0;">
+        <label class="field-label" style="color:#555;">Number of autoclaves</label>
+        <div class="scale-group">
+          <button class="scale-btn" onclick="selectScale(this, 'autoclaves', '1-2')">1–2</button>
+          <button class="scale-btn" onclick="selectScale(this, 'autoclaves', '3-5')">3–5</button>
+          <button class="scale-btn" onclick="selectScale(this, 'autoclaves', '6-10')">6–10</button>
+          <button class="scale-btn" onclick="selectScale(this, 'autoclaves', '> 10')" style="font-size:0.82rem;">&gt; 10</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="form-nav">
+    <button class="btn-back" onclick="goToScreen('screen-welcome')">← Back</button>
+    <button class="btn-next" onclick="validateBlock1()">Continue →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCREEN 3: BLOCK 2 — PERCEPTIONS
+══════════════════════════════════════════ -->
+<div id="screen-block2" class="screen form-screen">
+  <div class="form-header">
+    <div>
+      <div class="form-header-title">WFHSS Sustainability Snapshot 2026</div>
+      <div class="form-header-sub">Block 2 of 3 — Your perceptions</div>
+    </div>
+    <div class="step-dots">
+      <div class="step-dot"></div>
+      <div class="step-dot active"></div>
+      <div class="step-dot"></div>
+    </div>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" style="width: 66%"></div>
+  </div>
+
+  <div class="form-body">
+    <div class="block-label">Block 2</div>
+    <h2 class="block-title">Where does your CSSD stand?</h2>
+    <p class="block-desc">Tell us about sustainability in your department today.</p>
+
+    <div class="field-group">
+      <label class="field-label">How prioritised is environmental sustainability in your CSSD today?</label>
+      <div class="scale-group">
+        <button class="scale-btn" onclick="selectScale(this, 'priority', 1)">1</button>
+        <button class="scale-btn" onclick="selectScale(this, 'priority', 2)">2</button>
+        <button class="scale-btn" onclick="selectScale(this, 'priority', 3)">3</button>
+        <button class="scale-btn" onclick="selectScale(this, 'priority', 4)">4</button>
+        <button class="scale-btn" onclick="selectScale(this, 'priority', 5)">5</button>
+      </div>
+      <div class="scale-labels"><span>Not at all</span><span>Very high priority</span></div>
+      <div class="error-msg" id="err-priority">Please select a value</div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Does your institution have formal environmental objectives?</label>
+      <div class="yesno-group">
+        <button class="yesno-btn" onclick="selectOption(this, 'formal-obj', 'Yes')">✓ Yes</button>
+        <button class="yesno-btn" onclick="selectOption(this, 'formal-obj', 'No')">✗ No</button>
+        <button class="yesno-btn" onclick="selectOption(this, 'formal-obj', 'In progress')">⏳ In progress</button>
+      </div>
+      <div class="error-msg" id="err-formal-obj">Please select an option</div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Have you ever measured the environmental impact of your reprocessing?</label>
+      <div class="yesno-group">
+        <button class="yesno-btn" onclick="selectOption(this, 'measured', 'Yes')">✓ Yes</button>
+        <button class="yesno-btn" onclick="selectOption(this, 'measured', 'No')">✗ No</button>
+      </div>
+      <div class="error-msg" id="err-measured">Please select an option</div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">How equipped do you feel to make environmentally informed decisions?</label>
+      <div class="scale-group">
+        <button class="scale-btn" onclick="selectScale(this, 'equipped', 1)">1</button>
+        <button class="scale-btn" onclick="selectScale(this, 'equipped', 2)">2</button>
+        <button class="scale-btn" onclick="selectScale(this, 'equipped', 3)">3</button>
+        <button class="scale-btn" onclick="selectScale(this, 'equipped', 4)">4</button>
+        <button class="scale-btn" onclick="selectScale(this, 'equipped', 5)">5</button>
+      </div>
+      <div class="scale-labels"><span>Not equipped</span><span>Fully equipped</span></div>
+      <div class="error-msg" id="err-equipped">Please select a value</div>
+    </div>
+
+    <div class="field-group" style="margin-top:0.5rem;">
+      <div style="background:linear-gradient(135deg,#E8F7F7,#D0EFEF);border:2px solid #2A8A8A;border-radius:14px;padding:1.2rem 1.2rem 1rem;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.6rem;">
+          <span style="font-size:1.2rem;">🌟</span>
+          <span style="font-size:0.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#1A6666;">Share with the community</span>
+        </div>
+        <label class="field-label" style="color:#1A5555;font-size:0.92rem;margin-bottom:0.6rem;display:block;">
+          Have you already successfully implemented something in your CSSD that others could benefit from?
+        </label>
+        <textarea id="f-implemented" class="field-textarea" maxlength="300"
+          placeholder="e.g. We started monitoring water consumption weekly using the WD display data — no extra equipment needed..."
+          style="border-color:#2A8A8A;background:white;min-height:80px;"
+          oninput="updateImplCount()"></textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.4rem;">
+          <span style="font-size:0.75rem;color:#2A8A8A;font-style:italic;">Optional — your experience could inspire colleagues worldwide</span>
+          <span id="impl-count" style="font-size:0.75rem;color:#AAA;">0/300</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="form-nav">
+    <button class="btn-back" onclick="goToScreen('screen-block1')">← Back</button>
+    <button class="btn-next" onclick="validateBlock2()">Continue →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCREEN 4: BLOCK 3 — YOUR VOICE
+══════════════════════════════════════════ -->
+<div id="screen-block3" class="screen form-screen">
+  <div class="form-header">
+    <div>
+      <div class="form-header-title">WFHSS Sustainability Snapshot 2026</div>
+      <div class="form-header-sub">Block 3 of 3 — Your voice</div>
+    </div>
+    <div class="step-dots">
+      <div class="step-dot"></div>
+      <div class="step-dot"></div>
+      <div class="step-dot active"></div>
+    </div>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" style="width: 90%"></div>
+  </div>
+
+  <div class="form-body">
+    <div class="block-label">Block 3</div>
+    <h2 class="block-title">Your voice</h2>
+    <p class="block-desc">What sustainability topics matter most to you?</p>
+
+    <div class="field-group">
+      <label class="field-label">Which topics would you most like to explore further? <em style="font-weight:400;color:var(--gray)">(select all that apply)</em></label>
+      <p class="topic-limit-note" id="topic-limit-note">0 selected</p>
+      <div class="topics-grid">
+        <div class="topic-card" onclick="selectTopic(this, 'Water & energy resource measurement')">
+          <div class="topic-check">✓</div>
+          <span class="topic-text">💧 Water & energy resource measurement</span>
+        </div>
+        <div class="topic-card" onclick="selectTopic(this, 'Carbon footprint of the CSSD')">
+          <div class="topic-check">✓</div>
+          <span class="topic-text">🌍 Carbon footprint of the CSSD</span>
+        </div>
+        <div class="topic-card" onclick="selectTopic(this, 'Waste management & procurement')">
+          <div class="topic-check">✓</div>
+          <span class="topic-text">♻️ Waste management & procurement</span>
+        </div>
+        <div class="topic-card" onclick="selectTopic(this, 'Environmental regulation & compliance')">
+          <div class="topic-check">✓</div>
+          <span class="topic-text">📋 Environmental regulation & compliance</span>
+        </div>
+        <div class="topic-card" onclick="selectTopic(this, 'Training & digital tools for sustainability')">
+          <div class="topic-check">✓</div>
+          <span class="topic-text">🎓 Training & digital tools for sustainability</span>
+        </div>
+      </div>
+      <div class="error-msg" id="err-topics">Please select at least one topic</div>
+    </div>
+
+    <div class="field-group" style="margin-top:1.5rem">
+      <div style="background:linear-gradient(135deg,#FFF8E8,#FFF3D0);border:2px solid #C9A84C;border-radius:14px;padding:1.2rem 1.2rem 1rem;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.6rem;">
+          <span style="font-size:1.3rem;">💡</span>
+          <span style="font-size:0.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#8B6914;">Your First Step</span>
+        </div>
+        <label class="field-label" style="color:#5C4A1A;font-size:0.92rem;margin-bottom:0.6rem;display:block;">
+          What is one change you could start implementing in your CSSD today — without additional resources?
+        </label>
+        <textarea id="f-idea" class="field-textarea" maxlength="200"
+          placeholder="e.g. Start tracking water consumption per cycle every Monday morning..."
+          style="border-color:#E8C96A;background:white;min-height:80px;"
+          oninput="updateIdeaCount()"></textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.4rem;">
+          <span style="font-size:0.75rem;color:#8B6914;font-style:italic;">🏆 The best ideas will be recognised on stage at the closing plenary</span>
+          <span id="idea-count" style="font-size:0.75rem;color:#AAA;">0/200</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-group" style="margin-top:1.5rem">
+      <label class="field-label">Anything else you'd like to share? <em style="font-weight:400;color:var(--gray)">(optional)</em></label>
+      <textarea id="f-comment" class="field-textarea" placeholder="Your thoughts, suggestions, or questions..."></textarea>
+    </div>
+  </div>
+
+  <div class="form-nav">
+    <button class="btn-back" onclick="goToScreen('screen-block2')">← Back</button>
+    <button class="btn-next" onclick="validateBlock3()">Submit & see my mark on the map →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCREEN 5: CERTIFICATE
+══════════════════════════════════════════ -->
+<div id="screen-certificate" class="screen">
+  <div class="certificate-card" id="cert-card">
+    <div class="cert-decoration"></div>
+    <div class="cert-icon">🌍</div>
+    <div class="cert-badge">WFHSS · 27th World Congress 2026</div>
+    <div class="cert-title">Certificate of Contribution</div>
+    <div class="cert-name" id="cert-name">—</div>
+    <p class="cert-text">
+      has contributed to the first global sustainability snapshot of CSSD professionals worldwide — <strong>WFHSS Sustainability Snapshot 2026</strong>
+    </p>
+    <div class="cert-stat-box">
+      <div class="cert-stat-number" id="cert-count">—</div>
+      <div class="cert-stat-label">professionals from <span id="cert-countries">—</span> countries have contributed</div>
+    </div>
+    <div id="cert-idea-box" style="display:none;background:#FFFBF0;border:1px solid #E8C96A;border-radius:12px;padding:1rem;margin-bottom:1rem;text-align:left;">
+      <div style="font-size:0.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#8B6914;margin-bottom:0.4rem;">💡 Your first step</div>
+      <p id="cert-idea-text" style="font-size:0.88rem;color:#5C4A1A;line-height:1.5;font-style:italic;"></p>
+    </div>
+    <div class="cert-divider"></div>
+    <p class="cert-footer">
+      <strong>Green CSSD World Map</strong> · Building our global picture together<br>
+      World Federation for Hospital Sterilisation Sciences
+    </p>
+  </div>
+
+  <div style="max-width:500px;width:100%;margin-top:1.2rem;z-index:1;">
+    <button class="btn-download" onclick="goToScreen('screen-map')">
+      🗺️ See my mark on the global map
+    </button>
+    <button class="btn-view-map" onclick="resetApp()">
+      ← Submit another response
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCREEN 6: WORLD MAP
+══════════════════════════════════════════ -->
+<div id="screen-map" class="screen">
+  <div class="map-header">
+    <h2>Green CSSD World Map</h2>
+    <p>Every dot is a CSSD professional shaping a more sustainable future</p>
+  </div>
+
+  <div class="map-container" style="padding:0.5rem;">
+    <div id="map-loading" style="text-align:center;color:rgba(255,255,255,0.4);padding:3rem;font-size:0.9rem;">Loading world map...</div>
+    <svg id="world-map" style="width:100%;height:auto;display:none;border-radius:12px;"></svg>
+  </div>
+
+  <div class="map-stats">
+    <div class="map-stat">
+      <div class="map-stat-number" id="map-total">0</div>
+      <div class="map-stat-label">Responses</div>
+    </div>
+    <div class="map-stat">
+      <div class="map-stat-number" id="map-countries">0</div>
+      <div class="map-stat-label">Countries</div>
+    </div>
+    <div class="map-stat">
+      <div class="map-stat-number" id="map-public">0%</div>
+      <div class="map-stat-label">Public institutions</div>
+    </div>
+  </div>
+
+  <div style="margin-top:1.5rem;z-index:1;">
+    <button class="btn-view-map" style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.15);padding:0.7rem 2rem;" onclick="resetApp()">
+      ← Submit another response
+    </button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════
+// STATE
+// ══════════════════════════════════
+const state = {
+  name: '',
+  country: '',
+  institution: '',
+  priority: null,
+  formalObj: '',
+  measured: '',
+  equipped: null,
+  topics: [],
+  comment: ''
+};
+
+// Country lat/lng centroids for D3 projection
+const countryLatLng = {
+  'France': [46.2, 2.2], 'Germany': [51.2, 10.4], 'Spain': [40.5, -3.7],
+  'Italy': [42.8, 12.8], 'United Kingdom': [55.4, -3.4], 'Netherlands': [52.3, 5.3],
+  'Belgium': [50.5, 4.5], 'Portugal': [39.4, -8.2], 'Switzerland': [46.8, 8.2],
+  'Austria': [47.5, 14.5], 'Poland': [51.9, 19.1], 'Czech Republic': [49.8, 15.5],
+  'Hungary': [47.2, 19.5], 'Romania': [45.9, 24.9], 'Serbia': [44.0, 21.0],
+  'Croatia': [45.1, 15.2], 'Greece': [39.1, 21.8], 'Denmark': [56.3, 9.5],
+  'Sweden': [60.1, 18.6], 'Finland': [61.9, 25.7], 'Norway': [60.5, 8.5],
+  'Ukraine': [48.4, 31.2], 'Russia': [61.5, 90.0], 'Albania': [41.2, 20.2],
+  'United States': [37.1, -95.7], 'Canada': [56.1, -106.3], 'Mexico': [23.6, -102.6],
+  'Brazil': [-14.2, -51.9], 'Argentina': [-38.4, -63.6], 'Colombia': [4.6, -74.3],
+  'Chile': [-35.7, -71.5], 'Peru': [-9.2, -75.0], 'Venezuela': [6.4, -66.6],
+  'Ecuador': [-1.8, -78.2], 'Bolivia': [-16.3, -63.6], 'Paraguay': [-23.4, -58.4],
+  'Uruguay': [-32.5, -55.8], 'Guatemala': [15.8, -90.2], 'Costa Rica': [9.7, -83.8],
+  'Panama': [8.5, -80.8], 'Honduras': [15.2, -86.2], 'El Salvador': [13.8, -88.9],
+  'Nicaragua': [12.9, -85.2],
+  'China': [35.9, 104.2], 'Japan': [36.2, 138.3], 'South Korea': [35.9, 127.8],
+  'India': [20.6, 78.9], 'Pakistan': [30.4, 69.3], 'Indonesia': [-0.8, 113.9],
+  'Malaysia': [4.2, 108.0], 'Thailand': [15.9, 100.9], 'Philippines': [12.9, 121.8],
+  'Vietnam': [14.1, 108.3], 'Singapore': [1.4, 103.8],
+  'Saudi Arabia': [23.9, 45.1], 'Iran': [32.4, 53.7], 'Turkey': [38.9, 35.2],
+  'Israel': [31.0, 34.9], 'Jordan': [30.6, 36.2], 'Lebanon': [33.9, 35.5],
+  'United Arab Emirates': [24.0, 54.0], 'Afghanistan': [33.9, 67.7],
+  'Egypt': [26.8, 30.8], 'Nigeria': [9.1, 8.7], 'South Africa': [-30.6, 22.9],
+  'Kenya': [-0.0, 37.9], 'Morocco': [31.8, -7.1], 'Algeria': [28.0, 1.7],
+  'Tunisia': [33.9, 9.5],
+  'Australia': [-25.3, 133.8], 'New Zealand': [-40.9, 174.9]
+};
+
+// Simulated existing responses (demo data for congress)
+let responses = [
+  {country:'France', institution:'Public'},
+  {country:'Germany', institution:'Public'},
+  {country:'Spain', institution:'Private'},
+  {country:'Brazil', institution:'Public'},
+  {country:'United States', institution:'Private'},
+  {country:'Colombia', institution:'Public'},
+  {country:'Italy', institution:'Mixed'},
+  {country:'Australia', institution:'Public'},
+  {country:'Japan', institution:'Private'},
+  {country:'United Kingdom', institution:'Public'},
+];
+
+let selectedTopics = [];
+
+// ══════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════
+function goToScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+
+  if (id === 'screen-map') renderMap();
+  if (id === 'screen-welcome') updateLiveCount();
+}
+
+function updateLiveCount() {
+  document.getElementById('live-count').textContent = responses.length;
+}
+
+// ══════════════════════════════════
+// FORM INTERACTIONS
+// ══════════════════════════════════
+function selectOption(btn, group, value) {
+  const parent = btn.parentElement;
+  parent.querySelectorAll('.yesno-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  state[camelize(group)] = value;
+  const err = document.getElementById('err-' + group);
+  if (err) err.classList.remove('show');
+}
+
+function selectScale(btn, field, value) {
+  const parent = btn.parentElement;
+  parent.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  state[field] = value;
+  const err = document.getElementById('err-' + field);
+  if (err) err.classList.remove('show');
+}
+
+function selectTopic(card, topic) {
+  if (card.classList.contains('selected')) {
+    card.classList.remove('selected');
+    selectedTopics = selectedTopics.filter(t => t !== topic);
+  } else {
+    card.classList.add('selected');
+    selectedTopics.push(topic);
+  }
+  const n = selectedTopics.length;
+  document.getElementById('topic-limit-note').textContent =
+    n === 0 ? '0 selected' : n + (n === 1 ? ' topic selected' : ' topics selected');
+}
+
+function camelize(str) {
+  return str.replace(/-([a-z])/g, g => g[1].toUpperCase());
+}
+
+// ══════════════════════════════════
+// VALIDATION
+// ══════════════════════════════════
+function validateBlock1() {
+  let valid = true;
+  const name = document.getElementById('f-name').value.trim();
+  const country = document.getElementById('f-country').value;
+
+  if (!name) { document.getElementById('err-name').classList.add('show'); valid = false; }
+  else { document.getElementById('err-name').classList.remove('show'); state.name = name; }
+
+  if (!country) { document.getElementById('err-country').classList.add('show'); valid = false; }
+  else { document.getElementById('err-country').classList.remove('show'); state.country = country; }
+
+  if (!state.institution) { document.getElementById('err-institution').classList.add('show'); valid = false; }
+  else { document.getElementById('err-institution').classList.remove('show'); }
+
+  if (valid) goToScreen('screen-block2');
+}
+
+function validateBlock2() {
+  let valid = true;
+  if (!state.priority) { document.getElementById('err-priority').classList.add('show'); valid = false; }
+  if (!state.formalObj) { document.getElementById('err-formal-obj').classList.add('show'); valid = false; }
+  if (!state.measured) { document.getElementById('err-measured').classList.add('show'); valid = false; }
+  if (!state.equipped) { document.getElementById('err-equipped').classList.add('show'); valid = false; }
+  if (valid) goToScreen('screen-block3');
+}
+
+function validateBlock3() {
+  if (selectedTopics.length === 0) {
+    document.getElementById('err-topics').classList.add('show');
+    return;
+  }
+  document.getElementById('err-topics').classList.remove('show');
+  state.topics = selectedTopics;
+  state.comment = document.getElementById('f-comment').value.trim();
+
+  submitResponse();
+}
+
+// ══════════════════════════════════
+// SUBMIT
+// ══════════════════════════════════
+function updateIdeaCount() {
+  const val = document.getElementById('f-idea').value;
+  document.getElementById('idea-count').textContent = val.length + '/200';
+}
+
+function updateImplCount() {
+  const val = document.getElementById('f-implemented').value;
+  document.getElementById('impl-count').textContent = val.length + '/300';
+}
+
+function submitResponse() {
+  state.idea = document.getElementById('f-idea').value.trim();
+  state.implemented = document.getElementById('f-implemented').value.trim();
+  state.comment = document.getElementById('f-comment').value.trim();
+
+  responses.push({
+    country: state.country,
+    institution: state.institution,
+    name: state.name
+  });
+
+  const countriesSet = new Set(responses.map(r => r.country));
+  document.getElementById('cert-name').textContent = state.name;
+  document.getElementById('cert-count').textContent = responses.length;
+  document.getElementById('cert-countries').textContent = countriesSet.size;
+
+  // Show idea on certificate if provided
+  const ideaBox = document.getElementById('cert-idea-box');
+  const ideaText = document.getElementById('cert-idea-text');
+  if (state.idea) {
+    ideaText.textContent = '\u201C' + state.idea + '\u201D';
+    ideaBox.style.display = 'block';
+  } else {
+    ideaBox.style.display = 'none';
+  }
+
+  goToScreen('screen-certificate');
+}
+
+// ══════════════════════════════════
+// MAP
+// ══════════════════════════════════
+let mapInitialized = false;
+let d3Projection = null;
+
+function renderMap() {
+  const countriesSet = new Set(responses.map(r => r.country));
+  const publicCount = responses.filter(r => r.institution === 'Public').length;
+  document.getElementById('map-total').textContent = responses.length;
+  document.getElementById('map-countries').textContent = countriesSet.size;
+  document.getElementById('map-public').textContent =
+    Math.round((publicCount / responses.length) * 100) + '%';
+
+  if (mapInitialized && d3Projection) {
+    placeDotsOnMap();
+    return;
+  }
+
+  // Load D3 and GeoJSON then draw
+  loadD3Map();
+}
+
+function loadD3Map() {
+  const svgEl = document.getElementById('world-map');
+  const loading = document.getElementById('map-loading');
+  const W = 960, H = 500;
+  svgEl.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+  // Use D3 from CDN
+  const d3Script = document.createElement('script');
+  d3Script.src = 'https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js';
+  d3Script.onload = () => {
+    // Fetch Natural Earth low-res world GeoJSON
+    fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+      .then(r => r.json())
+      .then(world => {
+        const topojson_script = document.createElement('script');
+        topojson_script.src = 'https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js';
+        topojson_script.onload = () => {
+          drawD3Map(world, W, H);
+          loading.style.display = 'none';
+          svgEl.style.display = 'block';
+          mapInitialized = true;
+          placeDotsOnMap();
+        };
+        document.head.appendChild(topojson_script);
+      })
+      .catch(() => {
+        loading.textContent = 'Map unavailable offline — dots will appear when connected.';
+      });
+  };
+  document.head.appendChild(d3Script);
+}
+
+function drawD3Map(world, W, H) {
+  const svgEl = document.getElementById('world-map');
+  const ns = 'http://www.w3.org/2000/svg';
+
+  // Ocean background
+  const bg = document.createElementNS(ns, 'rect');
+  bg.setAttribute('width', W); bg.setAttribute('height', H);
+  bg.setAttribute('fill', '#0A1628'); bg.setAttribute('rx', '12');
+  svgEl.appendChild(bg);
+
+  // Subtle grid lines
+  [90,180,270].forEach(x => {
+    const l = document.createElementNS(ns,'line');
+    l.setAttribute('x1', x*W/360); l.setAttribute('x2', x*W/360);
+    l.setAttribute('y1',0); l.setAttribute('y2',H);
+    l.setAttribute('stroke','rgba(255,255,255,0.03)'); l.setAttribute('stroke-width','1');
+    svgEl.appendChild(l);
+  });
+  [H/4, H/2, 3*H/4].forEach(y => {
+    const l = document.createElementNS(ns,'line');
+    l.setAttribute('x1',0); l.setAttribute('x2',W);
+    l.setAttribute('y1',y); l.setAttribute('y2',y);
+    l.setAttribute('stroke','rgba(255,255,255,0.03)'); l.setAttribute('stroke-width','1');
+    svgEl.appendChild(l);
+  });
+
+  // Projection
+  const projection = d3.geoNaturalEarth1()
+    .scale(153)
+    .translate([W / 2, H / 2]);
+  d3Projection = projection;
+
+  const pathGen = d3.geoPath().projection(projection);
+  const countries = topojson.feature(world, world.objects.countries);
+  const borders   = topojson.mesh(world, world.objects.countries, (a,b) => a !== b);
+
+  // Country fills
+  const g = document.createElementNS(ns, 'g');
+  g.setAttribute('id', 'countries-layer');
+  countries.features.forEach(feat => {
+    const p = document.createElementNS(ns, 'path');
+    const d = pathGen(feat);
+    if (!d) return;
+    p.setAttribute('d', d);
+    p.setAttribute('fill', '#1E3A5F');
+    p.setAttribute('stroke', '#0A1628');
+    p.setAttribute('stroke-width', '0.4');
+    p.setAttribute('opacity', '0.85');
+    g.appendChild(p);
+  });
+  svgEl.appendChild(g);
+
+  // Country borders
+  const bp = document.createElementNS(ns, 'path');
+  bp.setAttribute('d', pathGen(borders));
+  bp.setAttribute('fill', 'none');
+  bp.setAttribute('stroke', 'rgba(255,255,255,0.08)');
+  bp.setAttribute('stroke-width', '0.5');
+  svgEl.appendChild(bp);
+
+  // Dots layer on top
+  const dl = document.createElementNS(ns, 'g');
+  dl.setAttribute('id', 'dots-layer');
+  svgEl.appendChild(dl);
+}
+
+function placeDotsOnMap() {
+  if (!d3Projection) return;
+  const layer = document.getElementById('dots-layer');
+  if (!layer) return;
+  layer.innerHTML = '';
+  const ns = 'http://www.w3.org/2000/svg';
+
+  const countByCountry = {};
+  responses.forEach(r => {
+    countByCountry[r.country] = (countByCountry[r.country] || 0) + 1;
+  });
+
+  Object.entries(countByCountry).forEach(([country, count]) => {
+    const ll = countryLatLng[country];
+    if (!ll) return;
+    const [x, y] = d3Projection([ll[1], ll[0]]);
+    if (!x || !y) return;
+    const isNew = country === state.country;
+
+    // Glow
+    const glow = document.createElementNS(ns, 'circle');
+    glow.setAttribute('cx', x); glow.setAttribute('cy', y);
+    glow.setAttribute('r', isNew ? 16 : 11);
+    glow.setAttribute('fill', isNew ? 'rgba(58,173,173,0.2)' : 'rgba(201,168,76,0.12)');
+    layer.appendChild(glow);
+
+    // Dot
+    const dot = document.createElementNS(ns, 'circle');
+    dot.setAttribute('cx', x); dot.setAttribute('cy', y);
+    dot.setAttribute('r', Math.min(4 + count, 9));
+    dot.setAttribute('fill', isNew ? '#3AADAD' : '#C9A84C');
+    dot.setAttribute('opacity', '0.92');
+    if (isNew) dot.classList.add('pulse');
+    layer.appendChild(dot);
+
+    // "You" label
+    if (isNew) {
+      const label = document.createElementNS(ns, 'text');
+      label.setAttribute('x', x + 13); label.setAttribute('y', y + 4);
+      label.setAttribute('fill', '#3AADAD');
+      label.setAttribute('font-size', '11');
+      label.setAttribute('font-family', 'DM Sans, sans-serif');
+      label.setAttribute('font-weight', '700');
+      label.textContent = '← You';
+      layer.appendChild(label);
+    }
+  });
+}
+
+// ══════════════════════════════════
+// RESET
+// ══════════════════════════════════
+function resetApp() {
+  // Reset state
+  Object.keys(state).forEach(k => {
+    if (Array.isArray(state[k])) state[k] = [];
+    else if (typeof state[k] === 'number') state[k] = null;
+    else state[k] = '';
+  });
+  selectedTopics = [];
+
+  // Reset UI
+  document.getElementById('f-name').value = '';
+  document.getElementById('f-country').value = '';
+  document.querySelectorAll('.yesno-btn, .scale-btn, .topic-card').forEach(el => el.classList.remove('selected'));
+  document.getElementById('f-comment').value = '';
+  document.getElementById('f-idea').value = '';
+  document.getElementById('idea-count').textContent = '0/200';
+  document.getElementById('f-implemented').value = '';
+  document.getElementById('impl-count').textContent = '0/300';
+  document.getElementById('topic-limit-note').textContent = '0 selected';
+  document.querySelectorAll('.error-msg').forEach(e => e.classList.remove('show'));
+
+  updateLiveCount();
+  goToScreen('screen-welcome');
+}
+
+// Init
+updateLiveCount();
+</script>
+</body>
+</html>
